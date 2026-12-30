@@ -6,7 +6,7 @@ import { day, useReady, useStore, type Prescription } from "@/lib/store";
 import { Empty, Loading } from "./ui";
 import { UploadForm } from "./upload";
 
-const Badge = ({ s }: { s: Prescription["status"] }) => <span className={`w-fit rounded-md px-2.5 py-1 text-sm font-bold ${s === "Approved" ? "bg-[#d4f0c8] text-[#1f5c10]" : "bg-[#ffe3a3]"}`}>{s}</span>;
+const Badge = ({ s }: { s: Prescription["status"] }) => <span className={`w-fit shrink-0 whitespace-nowrap rounded-md px-2.5 py-1 text-sm font-bold ${s === "Approved" ? "bg-[#d4f0c8] text-[#1f5c10]" : "bg-[#ffe3a3]"}`}>{s}</span>;
 export function UploadPage() {
   const router = useRouter(), say = useStore((s) => s.say);
   return <div className="wrap grid items-start gap-8 py-8 lg:grid-cols-[1.5fr_1fr] lg:py-12"><div className="panel"><UploadForm onDone={(p) => { say("Prescription saved"); router.push(`/prescriptions/${p.id}`); }} /></div>
@@ -27,8 +27,8 @@ export function PrescriptionView() {
   const used = orders.filter((o) => o.rxId === p.id);
   return <div className="wrap grid items-start gap-6 py-8 lg:grid-cols-2 lg:py-12"><div className="grid min-h-72 place-items-center overflow-hidden rounded-3xl bg-mint p-4">
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    {p.preview ? <img src={p.preview} alt={`Prescription for ${p.patient}`} className="max-h-[70vh] rounded-xl" /> : <div className="text-center"><FileText size={52} className="mx-auto text-teal" /><b className="mt-3 block break-all">{p.file}</b><p className="text-soft">PDF preview is not kept in this demo</p></div>}</div>
+    {p.preview ? <img src={p.preview} alt={`Prescription for ${p.patient}`} className="max-h-[70vh] rounded-xl" /> : <div className="text-center"><FileText size={52} className="mx-auto text-teal" /><b className="mt-3 block break-all">{p.file}</b><p className="text-soft">PDF saved. Preview is available for photos</p></div>}</div>
     <div className="panel"><div className="flex items-center justify-between gap-3"><h2 className="text-2xl">{p.patient}</h2><Badge s={p.status} /></div><dl className="mt-4 divide-y divide-line">{[["Doctor", p.doctor], ["Uploaded", day(p.date)], ["Reference", p.id], ["File", p.file], ...(p.note ? [["Note", p.note]] : [])].map(([k, v]) => <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-3 py-3"><dt className="text-soft">{k}</dt><dd className="min-w-0 break-words font-semibold">{v}</dd></div>)}</dl>
       {used.length > 0 && <p className="mt-3">Used in {used.map((o) => <Link key={o.id} href={`/account/orders/${o.id}`} className="link mr-2">{o.id}</Link>)}</p>}
-      <div className="mt-5 flex flex-wrap gap-3"><Link href="/medicines?type=rx" className="btn btn-main btn-sm">Find medicines</Link>{p.status === "In review" && <button className="btn btn-line btn-sm" onClick={() => set({ prescriptions: prescriptions.map((x) => (x.id === p.id ? { ...x, status: "Approved" } : x)) })}>Demo: approve</button>}<button className="btn btn-sm text-alert hover:bg-[#fde7e4]" onClick={() => { set({ prescriptions: prescriptions.filter((x) => x.id !== p.id) }); say("Prescription removed"); router.push("/prescriptions"); }}>Remove</button></div></div></div>;
+      <div className="mt-5 flex flex-wrap gap-3"><Link href="/medicines?type=rx" className="btn btn-main btn-sm">Find medicines</Link><button className="btn btn-sm text-alert hover:bg-[#fde7e4]" onClick={() => { set({ prescriptions: prescriptions.filter((x) => x.id !== p.id) }); say("Prescription removed"); router.push("/prescriptions"); }}>Remove</button></div></div></div>;
 }

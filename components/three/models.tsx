@@ -70,7 +70,7 @@ function Cap({ r, h, color, ...p }: { r: number; h: number; color: string; posit
 }
 function Wrap({ look, r, h, y, res = 512, span }: { look: Look; r: number; h: number; y: number; res?: number; span?: number }) {
   const ratio = (2 * Math.PI * r) / h, H = res;
-  const map = useLabel(look, Math.round(H * ratio), H, span ?? 0.25);
+  const map = useLabel(look, Math.round(H * ratio), H, span ?? 0.215);
   return <mesh position={[0, y, 0]} rotation-y={Math.PI}><cylinderGeometry args={[r, r, h, 64, 1, true]} /><meshPhysicalMaterial map={map} roughness={0.42} clearcoat={0.4} /></mesh>;
 }
 

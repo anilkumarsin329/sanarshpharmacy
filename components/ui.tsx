@@ -9,9 +9,9 @@ export function Crumbs({ items }: { items: [string, string?][] }) {
 }
 export function PageHead({ title, text, crumbs, tint = "var(--color-mint)", image, children }: { title: string; text?: string; crumbs: [string, string?][]; tint?: string; image?: string; children?: ReactNode }) {
   return <div style={{ background: tint }} className="overflow-hidden"><div className="wrap flex items-center justify-between gap-6 py-7 sm:py-10">
-    <div className="min-w-0"><Crumbs items={crumbs} /><h1 className="mt-2 text-[clamp(1.9rem,4.4vw,3.2rem)]">{title}</h1>{text && <p className="mt-3 max-w-xl text-[17px] leading-relaxed">{text}</p>}{children}</div>
+    <div className="flex-1"><Crumbs items={crumbs} /><h1 className="mt-2 text-[clamp(1.9rem,4.4vw,3.2rem)]">{title}</h1>{text && <p className="mt-3 max-w-xl text-[17px] leading-relaxed">{text}</p>}{children}</div>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    {image && <img src={image} alt="" className="-my-8 hidden size-56 shrink-0 object-contain sm:block" />}
+    {image && <img src={image} alt="" className="-my-8 hidden size-44 shrink-0 object-contain sm:block lg:size-52" />}
   </div></div>;
 }
 export function Empty({ image, title, text, href, cta, page }: { page?: boolean; image: string; title: string; text: string; href: string; cta: string }) {

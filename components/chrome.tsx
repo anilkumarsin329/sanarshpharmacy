@@ -10,10 +10,10 @@ export function CartCount({ className = "" }: { className?: string }) {
   if (!ready || !n) return null;
   return <span className={`grid h-5 min-w-5 place-items-center rounded-full bg-sun px-1 text-xs font-extrabold text-ink ${className}`}>{n}</span>;
 }
-const tabs = [["/", "Home", House], ["/categories", "Categories", LayoutGrid], ["/prescriptions/upload", "Upload Rx", FileUp], ["/cart", "Cart", ShoppingBag], ["/account", "Account", User]] as const;
+const tabs = [["/", "Home", House], ["/categories", "Categories", LayoutGrid], ["/prescriptions/upload", "Upload", FileUp], ["/cart", "Cart", ShoppingBag], ["/account", "Account", User]] as const;
 export function TabBar() {
   return <nav aria-label="Quick links" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
-    {tabs.map(([href, label, Icon]) => <Link key={href} href={href} className="relative flex min-h-[60px] flex-col items-center justify-center gap-1 text-[13px] font-semibold text-soft active:text-teal">
+    {tabs.map(([href, label, Icon]) => <Link key={href} href={href} className="relative flex min-h-[60px] flex-col items-center justify-center gap-1 text-xs font-semibold text-soft min-[360px]:text-[13px] active:text-teal">
       <Icon size={21} aria-hidden /><span>{label}</span>{href === "/cart" && <CartCount className="absolute left-1/2 top-1 ml-2" />}
     </Link>)}
   </nav>;

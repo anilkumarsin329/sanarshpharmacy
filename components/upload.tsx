@@ -36,12 +36,12 @@ export function UploadForm({ onDone, compact }: { onDone: (p: Prescription) => v
     <label htmlFor={id} onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files[0]); }} className={`flex flex-col items-center justify-center rounded-3xl border-2 border-dashed p-6 text-center transition focus-within:border-teal ${compact ? "min-h-40" : "min-h-64"} ${over ? "border-teal bg-lime/40" : "border-teal/50 bg-mint hover:border-teal"}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {file?.src ? <img src={file.src} alt="Prescription preview" className="max-h-64 rounded-xl" /> : <span className="grid size-14 place-items-center rounded-full bg-teal text-white"><FileUp /></span>}
-      <b className="mt-3 max-w-full break-all text-lg">{busy ? "Opening…" : file ? file.name : "Choose a photo or PDF"}</b><span className="text-soft">{file ? "Click to replace" : "Or drop it here. JPG, PNG, WebP or PDF, up to 5 MB"}</span>
+      <b className="mt-3 max-w-full break-words text-lg">{busy ? "Opening…" : file ? file.name : "Choose a photo or PDF"}</b><span className="text-soft">{file ? "Click to replace" : "Or drop it here. JPG, PNG, WebP or PDF, up to 5 MB"}</span>
       <input id={id} type="file" accept={ok.join(",")} className="sr-only" onChange={(e) => take(e.target.files?.[0])} /></label>
     <p role="alert" className="font-semibold text-alert empty:hidden">{err}</p>
     <div className="grid gap-4 sm:grid-cols-2"><label><span className="mb-1.5 block font-bold">Patient name</span><input name="patient" required defaultValue={user?.name} maxLength={60} className="field" /></label><label><span className="mb-1.5 block font-bold">Doctor&apos;s name</span><input name="doctor" required maxLength={60} className="field" /></label></div>
     {!compact && <label className="block"><span className="mb-1.5 block font-bold">Note for the pharmacist (optional)</span><textarea name="note" rows={3} maxLength={300} className="field py-3" /></label>}
     <button disabled={busy} className="btn btn-main w-full sm:w-auto">Save prescription</button>
-    <p className="text-sm text-soft">Demo: the file stays in this browser and is not sent anywhere.</p>
+    <p className="text-sm text-soft">Saved privately on this device, ready to use at checkout.</p>
   </form>;
 }

@@ -27,7 +27,7 @@ export function SearchBox() {
     {show && <div className="rise absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-3xl border border-line bg-white p-2 shadow-2xl">
       <ul id={id} role="listbox" aria-label="Suggestions">
         {hits.map((p, i) => <li key={p.slug} id={`${id}-${i}`} role="option" aria-selected={i === at} onPointerDown={(e) => e.preventDefault()} onClick={() => go(`/products/${p.slug}`)} className={`flex cursor-pointer items-center gap-3 rounded-2xl p-2 hover:bg-mint ${i === at ? "bg-mint" : ""}`}>
-          <Image src={img(p.slug)} alt="" width={48} height={48} /><span className="min-w-0 flex-1"><b className="block truncate">{p.name}</b><span className="text-sm text-soft">{p.brand}{p.rx && ", prescription needed"}</span></span><b>{inr(p.price)}</b></li>)}
+          <Image src={img(p.slug)} alt="" width={48} height={48} /><span className="min-w-0 flex-1"><b className="block truncate">{p.name}</b><span className="text-sm text-soft">{p.brand}{p.rx && ", prescription needed"}</span></span><b className="shrink-0">{inr(p.price)}</b></li>)}
       </ul>
       {!hits.length && <p className="p-4 text-soft">Nothing matches “{q}”. Try a generic name such as paracetamol.</p>}
       {hits.length > 0 && <button className="link min-h-11 px-3">See all results</button>}

@@ -160,7 +160,7 @@ export const faqs: { group: string; items: [string, string][] }[] = [
     ["Which files can I upload?", "JPG, PNG, WebP or PDF, up to 5 MB."]] },
   { group: "Payments & coupons", items: [
     ["Why is my coupon not reducing the full amount?", "Coupons apply only to non-prescription items. Prescription medicines are never discounted through coupons."],
-    ["Is online payment live?", "Not yet. This is a demo store, so no money is taken and no card details are asked for."]] },
+    ["How can I pay?", "Pay in cash when your parcel arrives. Online payment is coming soon."]] },
   { group: "Returns & refunds", items: [
     ["Can I return a medicine?", "If it arrives damaged, expired or different from your order, raise a request from the order page. See the returns page for details."],
     ["How will I get a refund?", "Approved refunds go back to the original payment method."]] },

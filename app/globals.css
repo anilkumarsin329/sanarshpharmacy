@@ -5,6 +5,8 @@
   --font-display: var(--font-head), system-ui, sans-serif;
 }
 @theme {
+  /* Desktop layout starts at 900px, so small laptop windows and side panels get it too. */
+  --breakpoint-lg: 56.25rem;
   --color-ink: #06302f;
   --color-soft: #48635f;
   --color-deep: #043f3c;
@@ -18,8 +20,14 @@
 }
 
 @layer base {
-  html { color-scheme: light; scroll-padding-top: 9rem; }
-  body { @apply bg-white font-sans text-ink antialiased; overflow-x: clip; }
+  html { --hh: 116px; color-scheme: light; scroll-padding-top: calc(var(--hh) + 16px); }
+  @media (min-width: 56.25rem) { html { --hh: 128px; } }
+  html:has(dialog[open]) { overflow: hidden; }
+  dialog { overscroll-behavior: contain; }
+  /* Tracks and items may shrink below their content, so long names wrap instead of widening the page. */
+  :where(.grid) { grid-template-columns: minmax(0, 1fr); }
+  :where(.grid, .flex) > * { min-width: 0; }
+  body { @apply bg-white font-sans text-ink antialiased; overflow-x: clip; overflow-wrap: break-word; }
   h1, h2, h3 { @apply font-display font-extrabold; letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
   p { text-wrap: pretty; }
   button, summary, label[for], select { cursor: pointer; }
@@ -29,7 +37,7 @@
 }
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8; }
-  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold transition duration-200 active:scale-[.97] disabled:opacity-50; }
+  .btn { @apply inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-bold transition duration-200 active:scale-[.97] disabled:opacity-50; }
   .btn-main { @apply bg-teal text-white hover:bg-deep; }
   .btn-lime { @apply bg-lime text-ink hover:bg-white; }
   .btn-line { @apply border-2 border-line bg-white text-ink hover:border-teal hover:text-teal; }
@@ -53,6 +61,16 @@
 .grab:active { cursor: grabbing; }
 .noscroll { scrollbar-width: none; }
 .noscroll::-webkit-scrollbar { display: none; }
+/* Smooth wheel scrolling (components/smooth-scroll.tsx) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+/* Sections ease in as they enter. Browsers without scroll timelines simply show them. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry min(45%, 260px); }
+    @keyframes reveal { from { opacity: .15; transform: translateY(44px); } }
+  }
+}
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 .rise { animation: rise .35s cubic-bezier(.2,.8,.2,1); }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

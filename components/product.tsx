@@ -37,10 +37,10 @@ export function ProductCard({ p }: { p: Product }) {
       <WishButton slug={p.slug} className="absolute right-2 top-2" />
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">
         <p className="text-sm font-semibold text-soft">{p.brand}</p>
-        <h3 className="mt-0.5 text-[17px] leading-tight tracking-normal"><Link href={`/products/${p.slug}`} className="hover:text-teal">{p.name}</Link></h3>
+        <h3 className="mt-0.5 text-[15px] leading-tight min-[360px]:text-[17px] tracking-normal"><Link href={`/products/${p.slug}`} className="hover:text-teal">{p.name}</Link></h3>
         <p className="mt-1 text-sm text-soft">{p.pack}</p>
         {p.rx && <p className="mt-2 w-fit rounded-md bg-[#fde7e4] px-2 py-1 text-[13px] font-bold text-alert">Prescription needed</p>}
-        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-3"><Price p={p} /><AddButton p={p} /></div>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3"><Price p={p} /><AddButton p={p} /></div>
       </div>
     </article>
   </Tilt>;

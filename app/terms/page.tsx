@@ -4,9 +4,9 @@ export const metadata: Metadata = { title: "Terms", description: "The basics of 
 export default function Page() {
   return <Policy title="Terms" text="The basics of using this website." sections={[
   [
-    "A demo store",
+    "Orders and prices",
     [
-      "Products, brands, prices and stock are samples. Orders placed here are not fulfilled and no payment is taken."
+      "Prices include taxes. An order is confirmed only after we check stock and, where needed, the prescription. Product pictures are illustrations; the pack you receive may look different."
     ]
   ],
   [
@@ -24,7 +24,7 @@ export default function Page() {
   [
     "Complaints",
     [
-      "The grievance officer’s name and contact details will be listed here before launch."
+      "Use the contact page to raise a complaint, and include your order number so we can find it quickly."
     ]
   ]
 ]} />;

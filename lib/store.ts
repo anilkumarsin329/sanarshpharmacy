@@ -16,7 +16,7 @@ export type User = { name: string; email: string; phone: string };
 export const stages = ["Order placed", "Pharmacist check", "Packed", "Out for delivery", "Delivered"];
 
 type State = {
-  cart: Line[]; wishlist: string[]; recent: string[]; coupon: string | null; user: User | null;
+  cart: Line[]; wishlist: string[]; recent: string[]; coupon: string | null; user: User | null; accounts: User[];
   addresses: Address[]; orders: Order[]; prescriptions: Prescription[];
   settings: { orderUpdates: boolean; refill: boolean; offers: boolean };
   toast: { id: number; text: string; href?: string; cta?: string } | null;
@@ -32,7 +32,7 @@ export const MAX_QTY = 10;
 export const useStore = create<State>()(
   persist(
     (set, get) => ({
-      cart: [], wishlist: [], recent: [], coupon: null, user: null, addresses: [], orders: [], prescriptions: [],
+      cart: [], wishlist: [], recent: [], coupon: null, user: null, accounts: [], addresses: [], orders: [], prescriptions: [],
       settings: { orderUpdates: true, refill: true, offers: false },
       toast: null,
       say: (text, href, cta) => set({ toast: { id: Date.now(), text, href, cta } }),
@@ -53,9 +53,9 @@ export const useStore = create<State>()(
       set: (patch) => set(patch),
     }),
     {
-      name: "sanarsh-demo",
+      name: "sanarsh",
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ cart, wishlist, recent, coupon, user, addresses, orders, prescriptions, settings }) => ({ cart, wishlist, recent, coupon, user, addresses, orders, prescriptions, settings }),
+      partialize: ({ cart, wishlist, recent, coupon, user, accounts, addresses, orders, prescriptions, settings }) => ({ cart, wishlist, recent, coupon, user, accounts, addresses, orders, prescriptions, settings }),
     },
   ),
 );
